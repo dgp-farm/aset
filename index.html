@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pemetaan Aset Farmasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1 class="merk"><span class="logo">+</span>ASET FARMASI <small>RSUD AM Parikesit</small></h1><div class="kanan"><button id="contoh" title="Isi atau hapus data contoh">Data contoh</button><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="ava" style="width:34px;height:34px">A</span></div><nav class="aksi"><button id="mDash"><b>▦</b>Dashboard</button><button id="mDenah"><b>◫</b>Denah</button><button id="mInput"><b>＋</b>Input</button><button id="mLaporan"><b>☷</b>Laporan</button><button id="mAkun"><b>☺</b>Akun</button><button id="mLokasi"><b>⌖</b>Lokasi</button></nav></header>
+<div id="dash" hidden></div>
+<div id="laporan" class="hal" hidden></div><div id="akun" class="hal" hidden></div><div id="lokasi" class="hal" hidden></div>
+<main>
+<section>
+  <p class="aksi"><select id="ruang" aria-label="Ruangan"></select><button id="cetak">Cetak KIR ruangan ini</button></p>
+  <p id="pesan"></p>
+  <svg id="denah" viewBox="0 0 2000 1450">
+    <path fill="#fff" stroke="#16333b" stroke-width="14" d="M20 20H1980V1220H20Z"/>
+    <path id="sekat" stroke="#16333b" stroke-width="18" d="M1000 20V230M1000 920V1220"/>
+    <g id="zona"></g>
+    <path fill="#16333b" d="M1180 1240l90 90h-50v100h-80v-100h-50z"/>
+    <g id="titik"></g>
+  </svg>
+  <p><span><i style="background:#1f9d55"></i>B (Baik)</span> &nbsp; <span><i style="background:#e0a800"></i>KB (Kurang baik)</span> &nbsp; <span><i style="background:#d64541"></i>RB (Rusak berat)</span></p>
+</section>
+<section>
+  <input id="cari" type="search" placeholder="Cari nama, kode, atau zona">
+  <p id="rekap"></p>
+  <label><input type="checkbox" id="belum" style="width:auto"> Tampilkan yang belum diperiksa saja</label>
+  <ul id="daftar"></ul>
+  <div id="detail"></div>
+</section>
+</main>
+<div id="kir"></div>
+<dialog id="dlg">
+<form method="dialog" id="form">
+  <h3 id="judul"></h3>
+  <div class="grup"><div class="seg"><label><input type="radio" name="kategori" value="Alat Kesehatan" checked><span>Alkes</span></label><label><input type="radio" name="kategori" value="Elektronik"><span>Elektronik/IT</span></label><label><input type="radio" name="kategori" value="Mebel"><span>Mebel/Interior</span></label><label><input type="radio" name="kategori" value="Utilitas"><span>Utilitas</span></label></div></div>
+  <label>Ruangan<select name="ruang"></select></label>
+  <label>Nama barang<input name="nama" required></label>
+  <label>Kode barang<input name="kode"></label>
+  
+  <label>Merk / model<input name="merek"></label>
+  <label>Tahun perolehan<input name="tahun" type="number" min="1990" max="2100"></label>
+  <div class="grup"><small>Kondisi fisik</small><div class="seg"><label><input type="radio" name="kondisi" value="B" checked><span>B Baik</span></label><label><input type="radio" name="kondisi" value="KB"><span>KB Kurang baik</span></label><label><input type="radio" name="kondisi" value="RB"><span>RB Rusak berat</span></label></div></div>
+  <label>No. seri pabrik<input name="seri"></label>
+  <label>Ukuran<input name="ukuran"></label>
+  <label>Bahan<input name="bahan"></label>
+  <label>Harga perolehan per unit (Rp)<input name="harga" type="number" min="0"></label>
+  <label>Keterangan<input name="ket" placeholder="mis. Hibah"></label>
+  <div class="grup"><small>Kepemilikan</small><div class="seg"><label><input type="radio" name="kepemilikan" value="Milik RS" checked><span>Milik RS</span></label><label><input type="radio" name="kepemilikan" value="KSO"><span>KSO</span></label><label><input type="radio" name="kepemilikan" value="Sewa"><span>Sewa</span></label></div></div>
+  <label>No. AKL / izin edar<input name="akl"></label>
+  <label>Kalibrasi terakhir<input name="kalibrasi_terakhir" type="date"></label>
+  <label>Interval kalibrasi (bulan)<input name="interval" type="number" min="1" max="120"></label>
+  <label id="lj">Jumlah unit (tiap unit jadi satu titik)<input name="jumlah" type="number" min="1" max="20" value="1"></label>
+  <label>Foto aset<input type="file" id="foto" accept="image/*"></label>
+  <div class="qr grup"><b>Label QR / RFID</b><br><small>Cetak dan scan label (belum tersedia)</small></div>
+  <div class="aksi"><button class="utama">Simpan aset</button><button type="button" id="batal">Batal</button></div>
+</form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
